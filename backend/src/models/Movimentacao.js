@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Lista de categorias permitidas no sistema
 const CATEGORIAS_VALIDAS = [
   'Salário',
   'Freelance',
@@ -13,6 +14,7 @@ const CATEGORIAS_VALIDAS = [
   'Outros',
 ];
 
+// Schema define os campos e regras de validação de cada movimentação no MongoDB
 const movimentacaoSchema = new mongoose.Schema(
   {
     descricao: {
@@ -49,10 +51,12 @@ const movimentacaoSchema = new mongoose.Schema(
     },
   },
   {
+    // Adiciona automaticamente os campos createdAt e updatedAt
     timestamps: true,
   }
 );
 
+// Cria o Model usado pelo controller para salvar, buscar, editar e excluir no banco
 const Movimentacao = mongoose.model('Movimentacao', movimentacaoSchema);
 
 module.exports = { Movimentacao, CATEGORIAS_VALIDAS };

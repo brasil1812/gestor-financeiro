@@ -4,14 +4,17 @@
     <p>Controle suas receitas, despesas, categorias e saldo em tempo real.</p>
   </header>
 
+  <!-- Exibe aviso se a API estiver desconectada -->
   @if (erro()) {
     <div class="alerta-erro" role="alert">
       {{ erro() }}
     </div>
   }
 
+  <!-- 1. Cards de Receitas, Despesas e Saldo -->
   <app-resumo-financeiro [resumo]="resumo()" />
 
+  <!-- 2. Formulário de Cadastro/Edição e Gráfico de Pizza (Bônus) -->
   <div class="grid-principal">
     <app-movimentacao-form
       [movimentacaoEdicao]="movimentacaoEdicao()"
@@ -22,6 +25,7 @@
     <app-grafico-categorias [movimentacoes]="todasMovimentacoes()" />
   </div>
 
+  <!-- 3. Lista com filtros, cores por categoria e botões Editar/Excluir -->
   <app-movimentacao-lista
     [movimentacoes]="movimentacoes()"
     [filtroCategoria]="filtroCategoria()"

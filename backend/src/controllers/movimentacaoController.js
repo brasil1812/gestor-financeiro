@@ -1,19 +1,22 @@
 const mongoose = require('mongoose');
 const { Movimentacao } = require('../models/Movimentacao');
 
-// GET /api/movimentacoes?categoria=...&tipo=...
+// GET /api/movimentacoes -> lista todas ou filtra por categoria e/ou tipo
 async function listarMovimentacoes(req, res) {
   try {
     const filtro = {};
 
+    // Se vier ?categoria=... na URL, adiciona no filtro do MongoDB
     if (req.query.categoria) {
       filtro.categoria = req.query.categoria;
     }
 
+    // Se vier ?tipo=receita ou ?tipo=despesa na URL, adiciona no filtro
     if (req.query.tipo) {
       filtro.tipo = req.query.tipo;
     }
 
+    // Busca no banco ordenando da data mais recente para a mais antiga
     const movimentacoes = await Movimentacao.find(filtro).sort({ data: -1, createdAt: -1 });
     return res.status(200).json(movimentacoes);
   } catch (error) {
@@ -21,7 +24,7 @@ async function listarMovimentacoes(req, res) {
   }
 }
 
-// GET /api/movimentacoes/resumo
+// GET /api/movimentacoes/resumo -> calcula total de receitas, despesas e saldo
 async function obterResumo(req, res) {
   try {
     const movimentacoes = await Movimentacao.find();
@@ -29,6 +32,7 @@ async function obterResumo(req, res) {
     let totalReceitas = 0;
     let totalDespesas = 0;
 
+    // Percorre todas as movimentações somando entradas e saídas
     for (const item of movimentacoes) {
       if (item.tipo === 'receita') {
         totalReceitas += item.valor;
@@ -37,21 +41,24 @@ async function obterResumo(req, res) {
       }
     }
 
+    const saldo = totalReceitas - totalDespesas;
+
     return res.status(200).json({
       totalReceitas,
       totalDespesas,
-      saldo: totalReceitas - totalDespesas,
+      saldo,
     });
   } catch (error) {
     return res.status(500).json({ erro: 'Erro ao calcular resumo financeiro.', detalhes: error.message });
   }
 }
 
-// GET /api/movimentacoes/:id
+// GET /api/movimentacoes/:id -> busca uma movimentação específica pelo ID
 async function buscarMovimentacaoPorId(req, res) {
   try {
     const { id } = req.params;
 
+    // Verifica se o ID está no formato válido do MongoDB
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ erro: 'ID inválido.' });
     }
@@ -68,7 +75,7 @@ async function buscarMovimentacaoPorId(req, res) {
   }
 }
 
-// POST /api/movimentacoes
+// POST /api/movimentacoes -> cadastra uma nova movimentação no MongoDB
 async function criarMovimentacao(req, res) {
   try {
     const { descricao, tipo, categoria, valor, data } = req.body;
@@ -81,6 +88,7 @@ async function criarMovimentacao(req, res) {
       data,
     });
 
+    // Status 201 = criado com sucesso
     return res.status(201).json(novaMovimentacao);
   } catch (error) {
     if (error.name === 'ValidationError') {
@@ -90,7 +98,7 @@ async function criarMovimentacao(req, res) {
   }
 }
 
-// PUT /api/movimentacoes/:id
+// PUT /api/movimentacoes/:id -> atualiza uma movimentação existente
 async function atualizarMovimentacao(req, res) {
   try {
     const { id } = req.params;
@@ -101,6 +109,7 @@ async function atualizarMovimentacao(req, res) {
 
     const { descricao, tipo, categoria, valor, data } = req.body;
 
+    // new: true retorna o registro já atualizado; runValidators aplica as regras do Schema
     const atualizada = await Movimentacao.findByIdAndUpdate(
       id,
       { descricao, tipo, categoria, valor, data },
@@ -120,7 +129,7 @@ async function atualizarMovimentacao(req, res) {
   }
 }
 
-// DELETE /api/movimentacoes/:id
+// DELETE /api/movimentacoes/:id -> exclui uma movimentação pelo ID
 async function removerMovimentacao(req, res) {
   try {
     const { id } = req.params;

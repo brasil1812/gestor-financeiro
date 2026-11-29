@@ -2,6 +2,7 @@ import { Component, effect, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CATEGORIAS, Movimentacao, TipoMovimentacao } from '../../models/movimentacao.model';
 
+// Componente filho responsável pelo formulário de cadastro e edição
 @Component({
   selector: 'app-movimentacao-form',
   standalone: true,
@@ -11,7 +12,7 @@ import { CATEGORIAS, Movimentacao, TipoMovimentacao } from '../../models/movimen
       <h2>{{ movimentacaoEdicao() ? 'Editar Movimentação' : 'Nova Movimentação' }}</h2>
 
       <form (ngSubmit)="onSubmit()" #formRef="ngForm" class="form-grid">
-        <div class="field field-full">
+        <div class="field">
           <label for="descricao">Descrição</label>
           <input
             id="descricao"
@@ -60,15 +61,13 @@ import { CATEGORIAS, Movimentacao, TipoMovimentacao } from '../../models/movimen
           <input id="data" name="data" type="date" required [(ngModel)]="data" />
         </div>
 
-        <div class="actions field-full">
-          <button type="submit" class="btn-primary" [disabled]="formRef.invalid">
+        <div class="actions">
+          <button type="submit" [disabled]="formRef.invalid">
             {{ movimentacaoEdicao() ? 'Salvar Alterações' : 'Registrar Movimentação' }}
           </button>
 
           @if (movimentacaoEdicao()) {
-            <button type="button" class="btn-secondary" (click)="onCancelar()">
-              Cancelar
-            </button>
+            <button type="button" (click)="onCancelar()">Cancelar</button>
           }
         </div>
       </form>
@@ -95,12 +94,16 @@ import { CATEGORIAS, Movimentacao, TipoMovimentacao } from '../../models/movimen
   `,
 })
 export class MovimentacaoFormComponent {
+  // Recebe uma movimentação do App quando o usuário clica em "Editar"
   readonly movimentacaoEdicao = input<Movimentacao | null>(null);
+
+  // Envia os dados preenchidos de volta para o App salvar na API
   readonly salvar = output<Omit<Movimentacao, '_id'>>();
   readonly cancelarEdicao = output<void>();
 
   readonly categorias = CATEGORIAS;
 
+  // Campos ligados aos inputs do formulário via [(ngModel)]
   descricao = '';
   tipo: TipoMovimentacao = 'despesa';
   categoria = 'Alimentação';
@@ -108,8 +111,10 @@ export class MovimentacaoFormComponent {
   data = this.obterDataHoje();
 
   constructor() {
+    // Sempre que movimentacaoEdicao mudar, preenche ou limpa os campos
     effect(() => {
       const edicao = this.movimentacaoEdicao();
+
       if (edicao) {
         this.descricao = edicao.descricao;
         this.tipo = edicao.tipo;
@@ -122,6 +127,7 @@ export class MovimentacaoFormComponent {
     });
   }
 
+  // Valida os campos e envia o objeto pronto para o componente App
   onSubmit(): void {
     if (!this.descricao.trim() || !this.valor || this.valor <= 0 || !this.data) {
       return;
@@ -135,6 +141,7 @@ export class MovimentacaoFormComponent {
       data: `${this.data}T12:00:00.000Z`,
     });
 
+    // Se for um novo cadastro, limpa o formulário para o próximo registro
     if (!this.movimentacaoEdicao()) {
       this.resetarFormulario();
     }
@@ -145,6 +152,7 @@ export class MovimentacaoFormComponent {
     this.cancelarEdicao.emit();
   }
 
+  // Volta o formulário para os valores iniciais
   private resetarFormulario(): void {
     this.descricao = '';
     this.tipo = 'despesa';
@@ -153,6 +161,7 @@ export class MovimentacaoFormComponent {
     this.data = this.obterDataHoje();
   }
 
+  // Retorna a data atual no formato AAAA-MM-DD (esperado pelo input type="date")
   private obterDataHoje(): string {
     return new Date().toISOString().slice(0, 10);
   }

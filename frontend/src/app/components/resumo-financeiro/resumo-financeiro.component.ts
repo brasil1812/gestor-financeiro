@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ResumoFinanceiro } from '../../models/movimentacao.model';
 
+// Componente filho que exibe os totais de receitas, despesas e saldo
 @Component({
   selector: 'app-resumo-financeiro',
   standalone: true,
@@ -18,7 +19,12 @@ import { ResumoFinanceiro } from '../../models/movimentacao.model';
         <strong class="valor">{{ resumo().totalDespesas | currency : 'BRL' }}</strong>
       </div>
 
-      <div class="card" [class.card-saldo-positivo]="resumo().saldo >= 0" [class.card-saldo-negativo]="resumo().saldo < 0">
+      <!-- Muda a cor do saldo dependendo se é positivo ou negativo -->
+      <div
+        class="card"
+        [class.card-saldo-positivo]="resumo().saldo >= 0"
+        [class.card-saldo-negativo]="resumo().saldo < 0"
+      >
         <span class="label">Saldo Atual</span>
         <strong class="valor">{{ resumo().saldo | currency : 'BRL' }}</strong>
       </div>
@@ -49,5 +55,6 @@ import { ResumoFinanceiro } from '../../models/movimentacao.model';
   `,
 })
 export class ResumoFinanceiroComponent {
+  // Recebe o objeto de resumo enviado pelo componente App
   readonly resumo = input.required<ResumoFinanceiro>();
 }
