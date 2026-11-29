@@ -76,98 +76,21 @@ import { CATEGORIAS, Movimentacao, TipoMovimentacao } from '../../models/movimen
   `,
   styles: `
     .panel {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-
-    h2 {
-      margin: 0 0 1rem 0;
-      font-size: 1.15rem;
-      color: #0f172a;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      border: 1px solid #999;
+      padding: 12px;
     }
 
     .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .field-full {
-      grid-column: 1 / -1;
+      margin-bottom: 8px;
     }
 
     label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    input,
-    select {
-      padding: 0.6rem 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: #0f172a;
-      background: #f8fafc;
-      transition: border-color 0.15s;
-    }
-
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: #2563eb;
-      background: #ffffff;
+      display: block;
     }
 
     .actions {
       display: flex;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      padding: 0.65rem 1.2rem;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #2563eb;
-      color: #ffffff;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: #1d4ed8;
-    }
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 8px;
     }
   `,
 })

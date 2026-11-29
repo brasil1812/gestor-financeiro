@@ -26,62 +26,26 @@ import { ResumoFinanceiro } from '../../models/movimentacao.model';
   `,
   styles: `
     .resumo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      border-top: 4px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      flex: 1;
+      border: 1px solid #999;
+      padding: 8px;
     }
 
     .label {
-      font-size: 0.875rem;
-      color: #64748b;
-      font-weight: 500;
+      display: block;
+      font-size: 13px;
     }
 
-    .valor {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .card-receita {
-      border-top-color: #16a34a;
-    }
-    .card-receita .valor {
-      color: #15803d;
-    }
-
-    .card-despesa {
-      border-top-color: #dc2626;
-    }
-    .card-despesa .valor {
-      color: #b91c1c;
-    }
-
-    .card-saldo-positivo {
-      border-top-color: #2563eb;
-    }
-    .card-saldo-positivo .valor {
-      color: #1d4ed8;
-    }
-
-    .card-saldo-negativo {
-      border-top-color: #ea580c;
-    }
-    .card-saldo-negativo .valor {
-      color: #c2410c;
-    }
+    .card-receita .valor { color: green; }
+    .card-despesa .valor { color: red; }
+    .card-saldo-positivo .valor { color: blue; }
+    .card-saldo-negativo .valor { color: darkred; }
   `,
 })
 export class ResumoFinanceiroComponent {

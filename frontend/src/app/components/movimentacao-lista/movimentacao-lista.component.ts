@@ -87,149 +87,46 @@ import { CATEGORIAS, Movimentacao, obterConfigCategoria } from '../../models/mov
   `,
   styles: `
     .panel {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      margin-top: 1.5rem;
-    }
-
-    .header-lista {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: #0f172a;
+      border: 1px solid #999;
+      padding: 12px;
     }
 
     .filtros {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    select {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    .vazio {
-      text-align: center;
-      color: #64748b;
-      padding: 2rem 0;
-      margin: 0;
-    }
-
-    .lista {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .item {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 1.1rem;
-      border: 1px solid #e2e8f0;
-      border-left: 5px solid #475569;
-      border-radius: 10px;
-      background: #ffffff;
-    }
-
-    .item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .item-topo {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
-    .descricao {
-      font-size: 1rem;
-      color: #0f172a;
+      border: 1px solid #ccc;
+      border-left: 5px solid #666;
+      padding: 8px;
+      margin-bottom: 8px;
     }
 
     .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
+      font-size: 12px;
+      padding: 2px 6px;
+      margin-left: 6px;
     }
 
     .meta {
-      font-size: 0.82rem;
-      color: #64748b;
+      display: block;
+      font-size: 12px;
+      color: #555;
     }
 
     .item-acoes {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 8px;
     }
 
-    .valor {
-      font-size: 1.05rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .valor-receita {
-      color: #15803d;
-    }
-
-    .valor-despesa {
-      color: #b91c1c;
-    }
-
-    .botoes {
-      display: flex;
-      gap: 0.45rem;
-    }
-
-    .btn-editar,
-    .btn-excluir {
-      padding: 0.4rem 0.7rem;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-editar {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-    .btn-editar:hover {
-      background: #bae6fd;
-    }
-
-    .btn-excluir {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-    .btn-excluir:hover {
-      background: #fecaca;
-    }
+    .valor-receita { color: green; font-weight: bold; }
+    .valor-despesa { color: red; font-weight: bold; }
   `,
 })
 export class MovimentacaoListaComponent {

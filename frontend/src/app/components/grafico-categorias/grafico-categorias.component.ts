@@ -40,59 +40,16 @@ import { Movimentacao, obterConfigCategoria } from '../../models/movimentacao.mo
   `,
   styles: `
     .panel {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .header-grafico {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: #0f172a;
-    }
-
-    select {
-      padding: 0.45rem 0.65rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    .canvas-wrapper {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 250px;
-      position: relative;
+      border: 1px solid #999;
+      padding: 12px;
     }
 
     canvas {
-      max-height: 280px;
+      max-height: 240px;
     }
 
     .oculto {
       display: none;
-    }
-
-    .vazio {
-      color: #64748b;
-      text-align: center;
-      font-size: 0.9rem;
     }
   `,
 })
